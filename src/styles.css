@@ -60,7 +60,9 @@ h1 .line > span { display: block; animation: rise .9s cubic-bezier(.15, .85, .1,
 @keyframes rise { from { transform: translateY(105%); } }
 .era-year { font: 700 min(44vw, 74svh)/.74 var(--display); letter-spacing: .16em; margin-inline-end: -.16em; direction: ltr; transform: translateY(calc((.3 - var(--local, 0)) * 9svh)); }
 
+html { font-size: clamp(1rem, .625rem + .45vw, 1.5rem); }
 #era-2006 .era-year { color: #fff; }
+#era-2022 .era-year { letter-spacing: 0; margin: 0; }
 
 .era-copy { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 1rem clamp(2rem, 12vw, 14rem); width: 100%; color: var(--on-deep); }
 .era-copy h2 { font-size: clamp(3rem, 6vw, 6.5rem); margin-bottom: .75rem; }
@@ -180,4 +182,32 @@ footer div p { flex: 1 1 24rem; }
   .story li { width: auto; }
   .story li span { font-size: 6rem; }
   .story li p { min-height: 0; margin-top: .5rem; width: auto; }
+}
+
+/* Tablets: a one-line title stays clear of the roof. */
+@media (min-aspect-ratio: 62/100) and (max-aspect-ratio: 17/20), (min-aspect-ratio: 62/100) and (max-width: 52rem) {
+  h1 { font-size: 12.9vw; line-height: .82; }
+  h1 .line { display: inline-block; }
+  h1 .line + .line { margin-inline-start: .2em; }
+  .era-year { font-size: 46vw; }
+}
+
+/* Phones held sideways */
+@media (max-height: 34rem) and (orientation: landscape) {
+  :root { --years-height: 2.5rem; }
+  .years { --years-height: 2.5rem; }
+  .years button { font-size: 1.6rem; }
+  .era-back { padding-top: 3.25rem; }
+  .era-front { padding-bottom: calc(var(--years-height) + .5rem); }
+  .era-copy { grid-template-columns: 1fr 1.7fr; gap: 1.5rem; }
+  .era-copy h2, .era-copy h2.long { font-size: 1.9rem; margin-bottom: .25rem; }
+  .era-copy { font-size: .85rem; line-height: 1.4; }
+  .era-story { font-size: .85rem; line-height: 1.4; }
+  .listen { margin: 0; font-size: .85rem; }
+  .listen a, .listen span { padding-block: .1rem; }
+  .wait-pin, .story-pin { padding-top: 3.5rem; padding-bottom: 1rem; gap: 0; }
+  .wait h2, .story h2 { font-size: 2rem; }
+  .wait-year { font-size: 70svh; }
+  .story li span { font-size: 48svh; }
+  .story li p { min-height: 5em; margin-top: .5rem; font-size: 1rem; line-height: 1.4; }
 }
